@@ -95,6 +95,33 @@ body {
   gap: 12px;
 }
 
+/* اختيار الأفاتار */
+.avatar-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.avatar-opt {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #3f3f46;
+  background: #18181d;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.avatar-opt.active {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.2);
+  transform: scale(1.08);
+}
+
 .theme-selector {
   display: flex;
   gap: 10px;
@@ -178,29 +205,55 @@ body {
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid #27272a;
+  gap: 8px;
 }
 
 .friend-item-info {
   display: flex;
   align-items: center;
   gap: 10px;
+  overflow: hidden;
 }
 
 .friend-item-info img {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
-.friend-item-info span {
+.friend-item-info .meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.friend-item-info .meta span {
   font-weight: 700;
   font-size: 0.9rem;
 }
 
-.friend-item-info small {
+.friend-item-info .meta small {
   color: #a1a1aa;
-  margin-right: 6px;
+  font-size: 0.75rem;
+}
+
+.friend-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-insta {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .btn-del {
@@ -210,7 +263,8 @@ body {
   padding: 4px 10px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 /* معاينة السطوري */
@@ -230,9 +284,9 @@ body {
 
 .story-card {
   width: 360px;
-  height: 640px; /* نسبة 9:16 Exact */
+  height: 640px;
   border-radius: 26px;
-  padding: 28px 20px;
+  padding: 26px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -260,24 +314,23 @@ body {
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 1px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .story-top h2 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 900;
   line-height: 1.3;
 }
 
-/* شبكة الأصدقاء داخل السطوري */
 .story-friends-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 12px;
   position: relative;
   z-index: 2;
   margin: auto 0;
-  padding: 15px 0;
+  padding: 12px 0;
 }
 
 .story-friend-card {
@@ -285,27 +338,39 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 10px 6px;
+  padding: 9px 6px;
   border-radius: 18px;
   backdrop-filter: blur(8px);
 }
 
 .story-friend-card img {
-  width: 74px;
-  height: 74px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .story-friend-card .name {
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.2;
 }
 
 .story-friend-card .role {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   opacity: 0.85;
+  margin-top: 1px;
+}
+
+.story-friend-card .insta-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  direction: ltr;
 }
 
 .story-bottom {
@@ -315,9 +380,9 @@ body {
 }
 
 .story-bottom p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.5;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-weight: 600;
 }
 
@@ -331,9 +396,7 @@ body {
   padding-top: 10px;
 }
 
-/* === الستايلات (Themes) === */
-
-/* 1. ذهبي ملكي */
+/* === الستايلات === */
 .theme-gold {
   background: linear-gradient(160deg, #09090b 0%, #1c1608 55%, #09090b 100%);
   color: #fff;
@@ -354,8 +417,11 @@ body {
 .theme-gold .story-friend-card img {
   border: 3px solid #d4af37;
 }
+.theme-gold .insta-badge {
+  background: rgba(212, 175, 55, 0.18);
+  color: #f3ce5e;
+}
 
-/* 2. نيون ليلي */
 .theme-neon {
   background: linear-gradient(160deg, #0a0118 0%, #1e0a3c 50%, #06182c 100%);
   color: #fff;
@@ -377,8 +443,11 @@ body {
 .theme-neon .story-friend-card img {
   border: 3px solid #38bdf8;
 }
+.theme-neon .insta-badge {
+  background: rgba(236, 72, 153, 0.25);
+  color: #f9a8d4;
+}
 
-/* 3. أبيض وأسود */
 .theme-minimal {
   background: #fafafa;
   color: #09090b;
@@ -395,11 +464,14 @@ body {
 .theme-minimal .story-friend-card img {
   border: 3px solid #09090b;
 }
+.theme-minimal .insta-badge {
+  background: #09090b;
+  color: #fff;
+}
 .theme-minimal .story-footer {
   border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 
-/* التجاوب مع الهاتف */
 @media (max-width: 860px) {
   .container {
     grid-template-columns: 1fr;
