@@ -1,0 +1,414 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: #070709;
+  color: #f4f4f5;
+  min-height: 100vh;
+  padding: 20px 15px 50px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.app-header h1 span {
+  color: #d4af37;
+}
+
+.app-header p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 30px;
+  align-items: start;
+}
+
+/* لوحة التحكم */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-box {
+  background: #111115;
+  border: 1px solid #27272a;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.card-box h2 {
+  font-size: 1.15rem;
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: #d4d4d8;
+}
+
+.input-group input[type="text"],
+.input-group input[type="file"] {
+  background: #18181d;
+  border: 1px solid #3f3f46;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.input-group input[type="text"]:focus {
+  border-color: #d4af37;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.theme-selector {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.theme-btn {
+  flex: 1;
+  background: #18181d;
+  border: 1px solid #3f3f46;
+  color: #fff;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.theme-btn.active {
+  background: #d4af37;
+  color: #000;
+  border-color: #d4af37;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-primary, .btn-secondary, .btn-download {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  flex: 1;
+  background: #d4af37;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #f0c84b;
+}
+
+.btn-secondary {
+  background: #27272a;
+  color: #fff;
+}
+
+.btn-download {
+  width: 100%;
+  background: linear-gradient(135deg, #d4af37, #a67c00);
+  color: #000;
+  font-size: 1.05rem;
+  padding: 15px;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+}
+
+/* قائمة الأصدقاء */
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #18181d;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #27272a;
+}
+
+.friend-item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.friend-item-info img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.friend-item-info span {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.friend-item-info small {
+  color: #a1a1aa;
+  margin-right: 6px;
+}
+
+.btn-del {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* معاينة السطوري */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 20px;
+}
+
+.preview-label {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  margin-bottom: 10px;
+}
+
+.story-card {
+  width: 360px;
+  height: 640px; /* نسبة 9:16 Exact */
+  border-radius: 26px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.story-bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story-top {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.year-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.story-top h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* شبكة الأصدقاء داخل السطوري */
+.story-friends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  padding: 15px 0;
+}
+
+.story-friend-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.story-friend-card img {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.story-friend-card .name {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.story-friend-card .role {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.story-bottom {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.story-bottom p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.story-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 10px;
+}
+
+/* === الستايلات (Themes) === */
+
+/* 1. ذهبي ملكي */
+.theme-gold {
+  background: linear-gradient(160deg, #09090b 0%, #1c1608 55%, #09090b 100%);
+  color: #fff;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+}
+.theme-gold .story-bg-glow {
+  background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.25), transparent 60%);
+}
+.theme-gold .year-badge {
+  background: rgba(212, 175, 55, 0.15);
+  color: #f3ce5e;
+  border: 1px solid #d4af37;
+}
+.theme-gold .story-friend-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+.theme-gold .story-friend-card img {
+  border: 3px solid #d4af37;
+}
+
+/* 2. نيون ليلي */
+.theme-neon {
+  background: linear-gradient(160deg, #0a0118 0%, #1e0a3c 50%, #06182c 100%);
+  color: #fff;
+  border: 2px solid rgba(168, 85, 247, 0.6);
+}
+.theme-neon .story-bg-glow {
+  background: radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.3), transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.25), transparent 50%);
+}
+.theme-neon .year-badge {
+  background: rgba(236, 72, 153, 0.2);
+  color: #f472b6;
+  border: 1px solid #ec4899;
+}
+.theme-neon .story-friend-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.theme-neon .story-friend-card img {
+  border: 3px solid #38bdf8;
+}
+
+/* 3. أبيض وأسود */
+.theme-minimal {
+  background: #fafafa;
+  color: #09090b;
+  border: 2px solid #09090b;
+}
+.theme-minimal .year-badge {
+  background: #09090b;
+  color: #fff;
+}
+.theme-minimal .story-friend-card {
+  background: #f0f0f2;
+  border: 1px solid #d4d4d8;
+}
+.theme-minimal .story-friend-card img {
+  border: 3px solid #09090b;
+}
+.theme-minimal .story-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* التجاوب مع الهاتف */
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .preview-panel {
+    position: static;
+  }
+  .story-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
