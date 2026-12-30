@@ -8,14 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <!-- مكتبة تحويل البطاقة إلى صورة PNG -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 
   <header class="app-header">
     <h1>✨ سطوري الأصدقاء <span>2027</span></h1>
-    <p>جمع أحسن أصحابك، صاوب بطاقة فخمة لسطوري إنستغرام، وشاركها معاهم!</p>
+    <p>جمع أحسن أصحابك مع حساباتهم فـ إنستغرام، صاوب بطاقة فخمة لسطوري، وشاركها معاهم!</p>
   </header>
 
   <main class="container">
@@ -58,10 +57,29 @@
               <input type="text" id="friendRole" placeholder="مثلاً: خويا فالله" maxlength="20" />
             </div>
           </div>
+
           <div class="input-group">
-            <label>صورة الصديق</label>
+            <label>حساب إنستغرام (@username)</label>
+            <input type="text" id="friendInsta" placeholder="مثلاً: yassine.b" maxlength="30" dir="ltr" />
+          </div>
+
+          <div class="input-group">
+            <label>اختار أفاتار جاهز (إيلا ما عندكش صورة)</label>
+            <div class="avatar-picker" id="avatarPicker">
+              <button type="button" class="avatar-opt active" data-emoji="😎">😎</button>
+              <button type="button" class="avatar-opt" data-emoji="👑">👑</button>
+              <button type="button" class="avatar-opt" data-emoji="🔥">🔥</button>
+              <button type="button" class="avatar-opt" data-emoji="😂">😂</button>
+              <button type="button" class="avatar-opt" data-emoji="🤍">🤍</button>
+              <button type="button" class="avatar-opt" data-emoji="🎮">🎮</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>أو ارفع صورة الصديق من الهاتف/البيسي</label>
             <input type="file" id="friendImage" accept="image/*" />
           </div>
+
           <div class="form-actions">
             <button type="submit" class="btn-primary">+ زيد للبطاقة</button>
             <button type="button" id="randomVibeBtn" class="btn-secondary">🎲 اقتراح بالدارجة</button>
