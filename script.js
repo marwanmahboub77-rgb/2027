@@ -12,22 +12,46 @@ const storyCard = document.getElementById('storyCard');
 const friendForm = document.getElementById('friendForm');
 const friendNameInput = document.getElementById('friendName');
 const friendRoleInput = document.getElementById('friendRole');
+const friendInstaInput = document.getElementById('friendInsta');
 const friendImageInput = document.getElementById('friendImage');
 const friendsList = document.getElementById('friendsList');
 
+const avatarOpts = document.querySelectorAll('.avatar-opt');
 const themeBtns = document.querySelectorAll('.theme-btn');
 const randomVibeBtn = document.getElementById('randomVibeBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 
-// صورة افتراضية إيلا ماختارش المستخدم صورة
-const defaultAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='%2327272a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='%23d4af37'>👤</text></svg>";
+// تحويل الإيموجي إلى صورة SVG قابلة للتحميل في PNG
+function makeEmojiAvatar(emoji) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'>
+    <rect width='120' height='120' fill='#1f1f24'/>
+    <text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='54'>${emoji}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 
-// قائمة افتراضية باش يبان الموقع عامر من أول مرة
+let selectedEmoji = "😎";
+
+// اختيار الأفاتار
+avatarOpts.forEach(btn => {
+  btn.addEventListener('click', () => {
+    avatarOpts.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedEmoji = btn.getAttribute('data-emoji');
+  });
+});
+
+// تنظيف username إنستغرام
+function cleanUsername(value) {
+  return value.trim().replace(/^@+/, '').replace(/\s+/g, '');
+}
+
+// قائمة افتراضية
 let friends = [
-  { name: "أمين", role: "خويا فالله", img: defaultAvatar },
-  { name: "ياسين", role: "صاحب الضحكة", img: defaultAvatar },
-  { name: "سلمى", role: "ديما حاضرة", img: defaultAvatar },
-  { name: "حمزة", role: "الأسطورة", img: defaultAvatar }
+  { name: "أمين", role: "خويا فالله", insta: "amine.dev", img: makeEmojiAvatar("👑") },
+  { name: "ياسين", role: "صاحب الضحكة", insta: "yassine.b", img: makeEmojiAvatar("😂") },
+  { name: "سلمى", role: "ديما حاضرة", insta: "salma.m", img: makeEmojiAvatar("🤍") },
+  { name: "حمزة", role: "الأسطورة", insta: "hamza.gg", img: makeEmojiAvatar("🔥") }
 ];
 
 const randomRoles = [
@@ -64,31 +88,35 @@ themeBtns.forEach(btn => {
 
 // اقتراح بالدارجة
 randomVibeBtn.addEventListener('click', () => {
-  const randomRole = randomRoles[Math.floor(Math.random() * randomRoles.length)];
+  friendRoleInput.value = randomRoles[Math.floor(Math.random() * randomRoles.length)];
   const randomSub = randomSubs[Math.floor(Math.random() * randomSubs.length)];
-  friendRoleInput.value = randomRole;
   cardSubInput.value = randomSub;
   previewSub.textContent = randomSub;
 });
 
-// رسم الأصدقاء في القائمة وفي السطوري
+// رسم الأصدقاء
 function renderFriends() {
   friendsList.innerHTML = '';
   previewFriendsGrid.innerHTML = '';
 
   friends.forEach((friend, index) => {
+    const instaClean = cleanUsername(friend.insta || '');
+
     // 1. في لوحة التحكم
     const item = document.createElement('div');
     item.className = 'friend-item';
     item.innerHTML = `
       <div class="friend-item-info">
         <img src="${friend.img}" alt="${friend.name}" />
-        <div>
+        <div class="meta">
           <span>${friend.name}</span>
-          <small>${friend.role}</small>
+          <small>${friend.role}${instaClean ? ` • @${instaClean}` : ''}</small>
         </div>
       </div>
-      <button class="btn-del" onclick="removeFriend(${index})">حذف</button>
+      <div class="friend-actions">
+        ${instaClean ? `<a class="btn-insta" href="https://instagram.com/${instaClean}" target="_blank" rel="noopener">فتح IG</a>` : ''}
+        <button class="btn-del" onclick="removeFriend(${index})">حذف</button>
+      </div>
     `;
     friendsList.appendChild(item);
 
@@ -99,6 +127,7 @@ function renderFriends() {
       <img src="${friend.img}" alt="${friend.name}" />
       <div class="name">${friend.name}</div>
       <div class="role">${friend.role}</div>
+      ${instaClean ? `<div class="insta-badge">@${instaClean}</div>` : ''}
     `;
     previewFriendsGrid.appendChild(card);
   });
@@ -110,7 +139,7 @@ window.removeFriend = function(index) {
   renderFriends();
 };
 
-// إضافة صديق جديد مع الصورة
+// إضافة صديق جديد
 friendForm.addEventListener('submit', (e) => {
   e.preventDefault();
   if (friends.length >= 6) {
@@ -120,18 +149,19 @@ friendForm.addEventListener('submit', (e) => {
 
   const name = friendNameInput.value.trim();
   const role = friendRoleInput.value.trim() || "صاحب عزيز";
+  const insta = cleanUsername(friendInstaInput.value);
   const file = friendImageInput.files[0];
 
   if (file) {
     const reader = new FileReader();
     reader.onload = function(event) {
-      friends.push({ name, role, img: event.target.result });
+      friends.push({ name, role, insta, img: event.target.result });
       renderFriends();
       friendForm.reset();
     };
     reader.readAsDataURL(file);
   } else {
-    friends.push({ name, role, img: defaultAvatar });
+    friends.push({ name, role, insta, img: makeEmojiAvatar(selectedEmoji) });
     renderFriends();
     friendForm.reset();
   }
@@ -143,7 +173,7 @@ downloadBtn.addEventListener('click', () => {
   downloadBtn.disabled = true;
 
   html2canvas(storyCard, {
-    scale: 3, // جودة HD
+    scale: 3,
     useCORS: true,
     backgroundColor: null
   }).then(canvas => {
